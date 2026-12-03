@@ -535,7 +535,7 @@ command_file = "cmds/genquery.py"
 array  = true
 params = { dataset = "testing_networks" }
 deps   = ["csr-format(dataset=${dataset})"]
-slurm  = { cpus = 16 }
+slurm  = { cpus = 16, constraint = "AE7713" }
 
 dir    = "${output}/${dataset}/testing-core-decomp"
 stdout = "${dir}/stdout.txt"
@@ -561,6 +561,7 @@ array      = true
 array_axes = ["rep", "size", "batch"]
 params     = { dataset = "testing_networks", rep = "genquery.reps", size = "genquery.sizes", batch = "genquery.batches" }
 deps       = ["genquery(dataset=${dataset})", "csr-format(dataset=${dataset})", "testing-core-decomp(dataset=${dataset})"]
+slurm      = { constraint = "AE7713" }
 
 dir    = "${output}/${dataset}/testing-steiner"
 stdout = "${dir}/stdout.txt"
@@ -586,6 +587,7 @@ ${mytime} -o ${timing}-n${size}-b${batch}-rep${rep}.txt -- \
 array  = true
 params = { dataset = "testing_networks" }
 deps   = ["csr-format(dataset=${dataset})", "testing-core-decomp(dataset=${dataset})"]
+slurm  = { constraint = "AE7713" }
 
 dir    = "${output}/${dataset}/testing-par-shellstruct"
 stdout = "${dir}/offline-stdout.txt"
@@ -611,7 +613,7 @@ ${mytime} -o ${timing} -- \
 array  = true
 params = { dataset = "testing_networks" }
 deps   = ["testing-par-shellstruct-offline(dataset=${dataset})", "genquery(dataset=${dataset})"]
-slurm  = { cpus = 1 }
+slurm  = { cpus = 1, constraint = "AE7713" }
 
 dir    = "${output}/${dataset}/testing-par-shellstruct"
 stdout = "${dir}/stdout.txt"
