@@ -72,7 +72,7 @@ def main(indptr_path, indices_path, coredecomp_path, queries_path, output, num_t
         queries = [set(map(int, line.split(","))) for line in f.readlines()]
 
     start = time.perf_counter()
-    _ = run_parallel(steiner, queries, num_threads, 1, max_batch_size)
+    _ = run_parallel(steiner, queries, 1, num_threads, max_batch_size)
     end = time.perf_counter()
 
     df = pl.DataFrame({"index": ["all"], "wall_s": [end - start]})

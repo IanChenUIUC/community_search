@@ -569,12 +569,12 @@ timing = "${dir}/timing"
 
 command = """
 mkdir -p ${dir}
-${ld_pycs}
-vmtouch -t ${csr-format.indptr} ${csr-format.indices32}
+${ld_icebug}
+vmtouch -t ${csr-format.indptr} ${csr-format.indices}
 ${mytime} -o ${timing}-n${size}-b${batch}-rep${rep}.txt -- \
-  ${pycs}/.venv/bin/python ${pycs}/query_steiner.py \
+  ${icebug}/.venv/bin/python ${icebug}/query_steiner.py \
     ${csr-format.indptr} \
-    ${csr-format.indices32} \
+    ${csr-format.indices} \
     ${testing-core-decomp.cores} \
     ${genquery.querybase}-n${size}-b${batch}-r20/query${rep}.csv \
     ${dir}/querytimes-n${size}-b${batch}-rep${rep}.csv \
