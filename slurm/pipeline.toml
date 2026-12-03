@@ -60,11 +60,26 @@ ${mytime} -o ${timing} -- bash -c "
 " 1> >(tee ${stdout}) 2> >(tee ${stderr} >&2)
 """
 
+[recipe.make-input]
+array  = true
+params = { dataset = "all_networks" }
+deps   = ["build"]
+slurm  = { cpus = 4, mem = "256GB" }
+
+dir    = "${output}/${dataset}/make-input"
+stdout = "${dir}/stdout.txt"
+stderr = "${dir}/stderr.txt"
+timing = "${dir}/timing.txt"
+csv    = "${input}/${dataset}.csv"
+
+interpreter  = "${util}/.venv/bin/python"
+command_file = "cmds/make-input.py"
+
 [recipe.gbbs-format]
 array  = true
 slurm  = { mem = "256GB" }
 params = { dataset = "training_networks" }
-deps   = ["build"]
+deps   = ["make-input(dataset=${dataset})"]
 
 dir    = "${output}/${dataset}/gbbs-format"
 stdout = "${dir}/stdout.txt"
@@ -91,7 +106,7 @@ ${mytime} -a -o ${timing} -- \
 [recipe.pkc-format]
 array  = true
 params = { dataset = "training_networks" }
-deps   = ["build"]
+deps   = ["make-input(dataset=${dataset})"]
 
 dir    = "${output}/${dataset}/pkc-format"
 stdout = "${dir}/stdout.txt"
@@ -112,7 +127,7 @@ ${mytime} -o ${timing} -- \
 [recipe.nk-format]
 array  = true
 params = { dataset = "training_networks" }
-deps   = ["build"]
+deps   = ["make-input(dataset=${dataset})"]
 
 dir    = "${output}/${dataset}/nk-format"
 stdout = "${dir}/stdout.txt"
@@ -133,7 +148,7 @@ ${mytime} -o ${timing} -- \
 [recipe.csr-format]
 array  = true
 params = { dataset = "all_networks" }
-deps   = ["build"]
+deps   = ["make-input(dataset=${dataset})"]
 slurm  = { cpus = 1, mem = "256GB" }
 
 dir       = "${output}/${dataset}/csr-format"
@@ -168,7 +183,7 @@ ${mytime} -a -o ${timing} -- \
 [recipe.lbug-format]
 array  = true
 params = { dataset = "training_networks" }
-deps   = ["build"]
+deps   = ["make-input(dataset=${dataset})"]
 slurm  = { cpus = 1 }
 
 dir     = "${output}/${dataset}/lbug-format"
@@ -857,7 +872,7 @@ command_file = "cmds/strongscaling-steiner.py"
 
 [recipe.abm272-build-network]
 params = { year = "abm272-build-network.years" }
-deps   = ["build"]
+deps   = ["make-input(dataset=abm272)"]
 slurm  = { cpus = 4, mem = { param = "year", default = "128GB", 2136 = "256GB", 2141 = "256GB", 2146 = "256GB" } }
 
 years    = [2026, 2031, 2036, 2041, 2046, 2051, 2056, 2061, 2066, 2071, 2076, 2081,
